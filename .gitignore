@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+app/config.ini
+*.bak
+*.log
+.vs/
+.venv/
