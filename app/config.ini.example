@@ -1,0 +1,7 @@
+[database]
+; 服务器名照 SSMS 连接窗口里的“服务器名称”填：默认实例填 localhost，Express 版填 localhost\SQLEXPRESS
+server=localhost
+database=TCMOutpatient
+user=app_user
+password=App@2024!
+driver=ODBC Driver 17 for SQL Server
