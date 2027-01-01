@@ -128,12 +128,15 @@ class ClinicPage(ttk.Frame):
             ("DrugName", "DosePerDose", "Unit", "Doses", "UsageText", "LineAmount"),
             ("药品", "每剂用量", "单位", "剂数", "用法", "行金额"),
             (150, 80, 50, 50, 100, 80),
-            height=8,
+            height=4,
         )
-        self.item_frame.pack(fill="both", expand=True, pady=4)
 
+        # 优先为提交审方按钮和处方金额预留空间
         row3 = ttk.Frame(pf)
-        row3.pack(fill="x")
+        row3.pack(side="bottom", fill="x")
+
+        # 药品明细表根据剩余空间自动调整大小
+        self.item_frame.pack(fill="both", expand=True, pady=4)
         ttk.Button(row3, text="提交审方", command=self.submit_prescription, style="Accent.TButton").pack(side="left")
         self.lbl_total = ttk.Label(row3, text="处方金额：0.00 元", foreground="#4F6B55")
         self.lbl_total.pack(side="left", padx=16)
@@ -152,8 +155,9 @@ class ClinicPage(ttk.Frame):
         self.drug_map = {}
         values = []
         for d in self.drugs:
-            text = "%s（%s，%s %s，¥%s）" % (
-                d["DrugName"], d["Category"], d["UnitPrice"], d["Unit"], d["StockQty"]
+            text = "%s（%s，¥%s/%s，库存%s%s）" % (
+               d["DrugName"], d["Category"], d["UnitPrice"],
+               d["Unit"], d["StockQty"], d["Unit"]
             )
             values.append(text)
             self.drug_map[text] = d
